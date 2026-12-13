@@ -1,0 +1,15 @@
+title: 梅蘭聯邦單一入口網
+description: 獲取梅蘭聯邦最新資訊的方式之一
+lang: zh-Hant
+url: https://setsurann.github.io
+baseurl: ""
+timezone: Asia/Taipei
+future: true
+
+# 以下可自行修改
+citizen_form: https://docs.google.com/forms/d/e/1FAIpQLSecFNPAHbYYwd_xWUhzoZ2lSPjEaCCEbDI4NwQaYmKCvmYB-g/viewform
+discord_invite: https://discord.gg/KkeVg2KPt
+discord_server_id: ""          # 填入 Discord 伺服器 ID，網站會顯示線上人數小工具
+facebook_url: https://www.facebook.com/share/1ANSBoztrT/
+messenger_url: ""              # 例如 https://m.me/粉專短網址 或 Messenger 社群邀請連結
+email: blowsnow487@gmail.com
