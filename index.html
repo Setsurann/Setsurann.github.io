@@ -104,6 +104,13 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .formframe{width:100%;height:880px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .wgt{width:100%;max-width:350px;height:500px;border:0;border-radius:6px}
+.symbols{display:grid;grid-template-columns:1fr 1fr;gap:1.6em}
+.sym{margin:0;background:var(--tint);border-radius:0;padding:1.4em}
+.sym .flag,.sym .emb{display:block;width:100%;max-width:420px;margin:0 auto 1em}
+.sym .emb{aspect-ratio:1/1;object-fit:contain}
+.sym h3{font-size:1.15rem;margin-bottom:.3em}
+.sym p{margin:.3em 0}
+.lawframe{height:560px;margin-top:.6em}
 .sub-h{font-size:1.2rem;margin:1.6em 0 .4em}
 #footer-wrapper{padding:3.4em 0 6em}
 .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.4em}
@@ -119,6 +126,7 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 .dd dt{color:var(--muted)}.dd dd{margin:0;color:var(--ink)}
 [hidden]{display:none!important}
 @media (max-width:840px){
+.symbols{grid-template-columns:1fr}
 #banner,.cols,.features,.footgrid{grid-template-columns:1fr}
 .menu-btn{display:inline-block}
 #nav{width:100%}#nav ul{display:none;flex-direction:column;background:rgba(20,30,64,.9);border-radius:6px;padding:.4em}
@@ -167,7 +175,7 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 <div id="logo"><a href="#home"><img src="emblem.png" alt="梅蘭聯邦國徽">梅蘭聯邦</a><span>單一入口網</span></div>
 <button class="menu-btn button alt" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
 <nav id="nav" aria-label="主選單"><ul>
-<li><a href="#home">首頁</a></li><li><a href="#news">最新公告</a></li><li><a href="#agencies">機關列表</a></li><li><a href="#diplomacy">外交關係</a></li><li><a href="#citizen">公民專區</a></li><li><a href="#publications">扶持出版</a></li><li><a href="#culture">文化專欄</a></li><li><a href="meilan-links.html">國家相關頁面</a></li>
+<li><a href="#home">首頁</a></li><li><a href="#news">最新公告</a></li><li><a href="#agencies">機關列表</a></li><li><a href="#diplomacy">外交關係</a></li><li><a href="#citizen">公民專區</a></li><li><a href="#law">法律條文類纂</a></li><li><a href="#symbols">國家象徵</a></li><li><a href="#publications">扶持出版</a></li><li><a href="#culture">文化專欄</a></li><li><a href="meilan-links.html">國家相關頁面</a></li>
 </ul></nav>
 </header></div>
 
@@ -232,6 +240,21 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 {% if site.discord_server_id and site.discord_server_id != "" %}<iframe class="wgt" src="https://discord.com/widget?id={{ site.discord_server_id }}&theme=dark" title="Discord 線上人數" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" loading="lazy"></iframe>{% endif %}
 </section>
 
+<section class="box page" id="law" data-view="law">
+<h2>法律條文類纂</h2><p class="sub">梅蘭聯邦全國法規資料庫</p>
+<p>聯邦的法律條文集中存放在雲端資料夾，可以直接線上瀏覽。</p>
+<div class="btnrow"><a class="button" href="{{ site.law_folder }}" target="_blank" rel="noopener">開啟法規資料庫</a></div>
+<iframe class="formframe lawframe" src="https://drive.google.com/embeddedfolderview?id={{ site.law_folder_id }}#list" title="梅蘭聯邦全國法規資料庫" loading="lazy">資料夾載入中…</iframe>
+</section>
+
+<section class="box page" id="symbols" data-view="symbols">
+<h2>國家象徵</h2><p class="sub">國旗與國徽</p>
+<div class="symbols">
+<figure class="sym"><svg class="flag" role="img" aria-label="梅蘭聯邦國旗" viewBox="0 0 1080 608"><use href="#mf"/></svg><figcaption><h3>國旗</h3><p>聯邦國旗，左上有一四分之一圓，為白日，自白日起延伸十五道白紅相間之光輝至左側邊界與下方四分之三處，下方四分之一為藍海，藍海之上的左方繪製一黃色島嶼。</p></figcaption></figure>
+<figure class="sym"><img class="emb" src="emblem-large.png" alt="梅蘭聯邦國徽" loading="lazy"><figcaption><h3>國徽</h3><p>國徽的正中間是東方Project的豐聰耳神子，坐在一座長滿綠樹的山後面，像是在守護著這座島。山底下是一片深藍的海水，再往下是翠綠的土地，一條藍色的河從中間流下來，兩旁還分出幾條細細的支流。</p><p>外圍由兩側的花枝圍成一圈花環：左邊是白色的梅花，右邊是粉白色的蝴蝶蘭，剛好讓人聯想到國名裡的「梅」和「蘭」。花環的底部用一條紅色的緞帶綁起來。</p></figcaption></figure>
+</div>
+</section>
+
 <section class="box page" id="publications" data-view="publications">
 <h2>政府扶持出版刊物</h2><p class="sub">文化委員會扶持</p>
 <div id="pubs">
@@ -247,7 +270,7 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 
 <div id="footer-wrapper"><footer class="container"><div class="footgrid">
 <div><h3>梅蘭聯邦單一入口網</h3><p>歡迎來到梅蘭聯邦單一入口網，獲取梅蘭聯邦最新資訊的方式之一</p><p>來吧，摘下你所想望的那顆星</p></div>
-<div><h3>快速連結</h3><p><a href="#news">最新公告</a></p><p><a href="#citizen">公民專區</a></p><p><a href="meilan-links.html">國家相關頁面</a></p></div>
+<div><h3>快速連結</h3><p><a href="#news">最新公告</a></p><p><a href="#citizen">公民專區</a></p><p><a href="#law">法律條文類纂</a></p><p><a href="#symbols">國家象徵</a></p><p><a href="meilan-links.html">國家相關頁面</a></p></div>
 <div><h3>聯絡我們</h3><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p><p><a href="{{ site.discord_invite }}" target="_blank" rel="noopener">Discord</a>｜<a href="{{ site.facebook_url }}" target="_blank" rel="noopener">Facebook</a></p></div>
 </div>
 <div id="copyright">© 梅蘭聯邦｜版面風格參考 <a href="https://html5up.net" target="_blank" rel="noopener">Verti by HTML5 UP</a>（CC BY 3.0）</div>
@@ -270,7 +293,7 @@ var cards=[].slice.call(document.querySelectorAll("#agGrid .agency"));
 document.getElementById("agSearch").oninput=function(e){var q=e.target.value.trim(),n=0;
 cards.forEach(function(c){var ok=c.getAttribute("data-s").indexOf(q)>=0;c.hidden=!ok;if(ok)n++});
 document.getElementById("agEmpty").hidden=n>0;document.getElementById("agCount").textContent="共 "+n+" 個機關"};
-var VIEWS={home:"首頁",news:"最新公告",agencies:"機關列表",diplomacy:"外交關係",citizen:"公民專區",publications:"扶持出版",culture:"文化專欄"};
+var VIEWS={home:"首頁",news:"最新公告",agencies:"機關列表",diplomacy:"外交關係",citizen:"公民專區",law:"法律條文類纂",symbols:"國家象徵",publications:"扶持出版",culture:"文化專欄"};
 var nav=document.getElementById("nav"),mBtn=document.getElementById("menuBtn");
 mBtn.onclick=function(){var o=nav.classList.toggle("open");mBtn.setAttribute("aria-expanded",o)};
 function route(){var h=location.hash.slice(1);if(!VIEWS[h])h="home";
