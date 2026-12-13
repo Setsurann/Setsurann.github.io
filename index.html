@@ -111,6 +111,14 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 .sym h3{font-size:1.15rem;margin-bottom:.3em}
 .sym p{margin:.3em 0}
 .lawframe{height:560px;margin-top:.6em}
+.laws summary{grid-template-columns:1fr auto 20px}
+.laws .dm{color:var(--muted);font-size:.88rem;font-weight:400}
+.lawbody{max-width:none}
+.lawbody h2{font-size:1.1rem;background:var(--tint);padding:.45em .9em;margin:1.6em 0 .6em;border-left:4px solid var(--seal)}
+.lawbody h2:first-child{margin-top:0}
+.lawbody h3{font-size:1.02rem;margin:1.3em 0 .3em;color:var(--navy)}
+.lawbody h4{font-size:.98rem;margin:1.1em 0 .1em;color:var(--ink)}
+.lawbody p{margin:.15em 0 .3em}
 .sub-h{font-size:1.2rem;margin:1.6em 0 .4em}
 #footer-wrapper{padding:3.4em 0 6em}
 .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.4em}
@@ -131,7 +139,7 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 .menu-btn{display:inline-block}
 #nav{width:100%}#nav ul{display:none;flex-direction:column;background:rgba(20,30,64,.9);border-radius:6px;padding:.4em}
 #nav.open ul{display:flex}
-.news summary,.dip summary{grid-template-columns:1fr;gap:2px}
+.news summary,.dip summary,.laws summary{grid-template-columns:1fr;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -242,6 +250,10 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 
 <section class="box page" id="law" data-view="law">
 <h2>法律條文類纂</h2><p class="sub">梅蘭聯邦全國法規資料庫</p>
+<ul class="news laws">
+{% for l in site.laws %}<li><details><summary><span class="ln">{{ l.title }}</span><span class="dm">{{ l.subtitle }}</span></summary><div class="body lawbody">{{ l.content }}</div></details></li>
+{% endfor %}</ul>
+<h3 class="sub-h">雲端法規資料庫</h3>
 <p>聯邦的法律條文集中存放在雲端資料夾，可以直接線上瀏覽。</p>
 <div class="btnrow"><a class="button" href="{{ site.law_folder }}" target="_blank" rel="noopener">開啟法規資料庫</a></div>
 <iframe class="formframe lawframe" src="https://drive.google.com/embeddedfolderview?id={{ site.law_folder_id }}#list" title="梅蘭聯邦全國法規資料庫" loading="lazy">資料夾載入中…</iframe>
