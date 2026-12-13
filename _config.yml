@@ -13,3 +13,9 @@ discord_server_id: ""          # 填入 Discord 伺服器 ID，網站會顯示�
 facebook_url: https://www.facebook.com/share/1ANSBoztrT/
 messenger_url: ""              # 例如 https://m.me/粉專短網址 或 Messenger 社群邀請連結
 email: blowsnow487@gmail.com
+law_folder: https://drive.google.com/drive/folders/1er11o9qrrQ97kCNTJcLMIhfJGNGaDukW
+law_folder_id: 1er11o9qrrQ97kCNTJcLMIhfJGNGaDukW
+
+collections:
+  laws:
+    output: false
