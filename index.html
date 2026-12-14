@@ -17,8 +17,8 @@
 <style>
 @font-face{font-family:"Irohamaru";src:url("irohamaru-regular.woff") format("woff");font-weight:300 499;font-display:swap}
 @font-face{font-family:"Irohamaru";src:url("irohamaru-medium.woff") format("woff");font-weight:500 900;font-display:swap}
-:root{--bg:#f7f7f7;--surface:#fff;--ink:#444;--text:#696969;--muted:#8a8a8a;--navy:#27386b;--seal:#bf1500;--gold:#ffa500;--line:#e8e8e8;--tint:#f3f3f3;--sh:0 3px 0 rgba(0,0,0,.05);color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a26;--surface:#162534;--ink:#e6edf3;--text:#b4c2cf;--muted:#8fa1b1;--navy:#3b5099;--line:#2a3d50;--tint:#1b3040;--sh:0 3px 0 rgba(0,0,0,.25);color-scheme:dark}}
+:root{--bg:#f7f7f7;--surface:#fff;--ink:#222;--text:#4a4a4a;--muted:#5c5c5c;--navy:#27386b;--seal:#bf1500;--gold:#ffa500;--line:#e8e8e8;--tint:#f3f3f3;--sh:0 3px 0 rgba(0,0,0,.05);color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a26;--surface:#162534;--ink:#e6edf3;--text:#c5d0da;--muted:#a9b8c6;--seal:#ff7a68;--navy:#3b5099;--line:#2a3d50;--tint:#1b3040;--sh:0 3px 0 rgba(0,0,0,.25);color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 "Irohamaru","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
 @media (prefers-color-scheme:light){body{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,0)) top/100% 30em no-repeat,var(--bg)}}
@@ -119,6 +119,11 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 .lawbody h3{font-size:1.02rem;margin:1.3em 0 .3em;color:var(--navy)}
 .lawbody h4{font-size:.98rem;margin:1.1em 0 .1em;color:var(--ink)}
 .lawbody p{margin:.15em 0 .3em}
+.lawnote{margin:0 0 1em;padding:.7em 1em;background:var(--tint);border-left:4px solid var(--gold);color:var(--ink);font-weight:700}
+.lawtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:.8em}.lawtools .search,.lawtools .sub{margin:0}
+.plink{margin-left:.8em;border:1px solid rgba(30,24,63,.28);background:rgba(242,238,220,.9);color:#1E183F;border-radius:0;font:inherit;font-size:.78rem;font-weight:400;padding:0 .7em;cursor:pointer;vertical-align:middle}
+.art{scroll-margin-top:1em}.art.hl{background:rgba(255,165,0,.2);outline:2px solid rgba(255,165,0,.6)}
+@media print{#header-wrapper,#footer-wrapper,#mbtn,#intro,.plink,.lawtools,.lawnote~.lawtools{display:none!important}body{background:#fff!important;color:#000}.box{box-shadow:none;padding:0}body.printing-law .laws li:not(.print-this),body.printing-law .lawnote{display:none}.laws summary{font-size:1.2rem}}
 .sub-h{font-size:1.2rem;margin:1.6em 0 .4em}
 #footer-wrapper{padding:3.4em 0 6em}
 .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.4em}
@@ -202,6 +207,9 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 <div class="content"><h2>最新消息</h2><ul class="style2">
 {% for post in site.posts limit: 5 %}<li><a href="#news">{{ post.title }}</a><small>{{ post.date | date: "%Y-%m-%d" }}</small></li>
 {% endfor %}</ul><a class="button alt" href="#news">所有公告</a>
+{% if site.data.facebook.data %}<h2 style="margin-top:1.8em">粉專最新動態</h2><ul class="style2">
+{% for p in site.data.facebook.data limit: 5 %}<li><a href="{{ p.permalink_url }}" target="_blank" rel="noopener">{{ p.message | default: "（圖片或連結貼文）" | escape | truncate: 50 }}</a><small>{{ p.created_time | date: "%Y-%m-%d" }}</small></li>
+{% endfor %}</ul>{% endif %}
 <div class="cta"><h2>成為公民</h2><p>歡迎有意成為梅蘭聯邦公民的朋友填寫入籍表單。</p><a class="button" href="#citizen">前往公民專區</a></div>
 </div></div></div></div>
 </div>
@@ -250,8 +258,10 @@ thead th{background:var(--tint);border-top:0;color:var(--ink)}
 
 <section class="box page" id="law" data-view="law">
 <h2>法律條文類纂</h2><p class="sub">梅蘭聯邦全國法規資料庫</p>
+<p class="lawnote">（邦聯現今已修正為聯邦，法規尚未修正，仍有法律效力）</p>
+<div class="lawtools"><input class="search" id="lawSearch" type="search" placeholder="搜尋條文內容，例如「罷免」" aria-label="搜尋條文"><span class="sub" id="lawCount" role="status"></span></div>
 <ul class="news laws">
-{% for l in site.laws %}<li><details><summary><span class="ln">{{ l.title }}</span><span class="dm">{{ l.subtitle }}</span></summary><div class="body lawbody">{{ l.content }}</div></details></li>
+{% for l in site.laws %}<li id="law-{{ l.slug }}" data-slug="{{ l.slug }}"><details><summary><span class="ln">{{ l.title }}</span><span class="dm">{{ l.subtitle }}</span></summary><div class="body lawbody"><div class="lawtools"><button class="chip" type="button" data-print>列印這部法規</button></div>{{ l.content }}</div></details></li>
 {% endfor %}</ul>
 <h3 class="sub-h">雲端法規資料庫</h3>
 <p>聯邦的法律條文集中存放在雲端資料夾，可以直接線上瀏覽。</p>
@@ -308,12 +318,34 @@ document.getElementById("agEmpty").hidden=n>0;document.getElementById("agCount")
 var VIEWS={home:"首頁",news:"最新公告",agencies:"機關列表",diplomacy:"外交關係",citizen:"公民專區",law:"法律條文類纂",symbols:"國家象徵",publications:"扶持出版",culture:"文化專欄"};
 var nav=document.getElementById("nav"),mBtn=document.getElementById("menuBtn");
 mBtn.onclick=function(){var o=nav.classList.toggle("open");mBtn.setAttribute("aria-expanded",o)};
-function route(){var h=location.hash.slice(1);if(!VIEWS[h])h="home";
+var lawLis=[].slice.call(document.querySelectorAll(".laws li[data-slug]"));
+function cn2n(t){var m={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9},r=0,c=0;for(var i=0;i<t.length;i++){var ch=t.charAt(i);if(ch==="百"){r+=(c||1)*100;c=0}else if(ch==="十"){r+=(c||1)*10;c=0}else if(m[ch])c=m[ch]}return r+c}
+function copyLink(id,btn){var url=location.href.split("#")[0]+"#"+id;
+var ok=function(){btn.textContent="已複製";setTimeout(function(){btn.textContent="連結"},1500)};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok).catch(function(){window.prompt("複製這個連結",url)})}else window.prompt("複製這個連結",url)}
+lawLis.forEach(function(li){var slug=li.getAttribute("data-slug"),body=li.querySelector(".lawbody"),cur=null,arts=[];
+[].slice.call(body.children).forEach(function(k){
+if(k.tagName==="H4"){cur=document.createElement("div");cur.className="art";body.insertBefore(cur,k);cur.appendChild(k);arts.push(cur)}
+else if(k.tagName==="P"&&cur){cur.appendChild(k)}else{cur=null}});
+arts.forEach(function(a){var h=a.firstChild,tx=h.textContent,m=tx.match(/第\s*([一二三四五六七八九十百]+)\s*條/),n=null;
+a.setAttribute("data-t",a.textContent);
+if(m)n=String(cn2n(m[1]));else{m=tx.match(/第\s*([\d-]+)\s*條/);if(m)n=m[1]}
+if(n){a.id="law-"+slug+"-"+n;var b=document.createElement("button");b.type="button";b.className="plink";b.textContent="連結";b.setAttribute("aria-label","複製"+tx+"的連結");b.onclick=function(){copyLink(a.id,b)};h.appendChild(b)}})});
+var ls=document.getElementById("lawSearch"),lc=document.getElementById("lawCount");
+ls.oninput=function(){var q=ls.value.trim(),total=0;
+lawLis.forEach(function(li){var n=0;[].forEach.call(li.querySelector(".lawbody").children,function(k){
+if(k.classList.contains("art")){var ok=!q||k.getAttribute("data-t").indexOf(q)>=0;k.hidden=!ok;if(ok&&q)n++}
+else if(!k.classList.contains("lawtools"))k.hidden=!!q});
+li.hidden=!!q&&n===0;li.querySelector("details").open=!!q&&n>0;total+=n});
+lc.textContent=q?("找到 "+total+" 條"):""};
+document.querySelectorAll("[data-print]").forEach(function(b){b.onclick=function(){b.closest("li").classList.add("print-this");document.body.classList.add("printing-law");window.print()}});
+window.addEventListener("afterprint",function(){document.body.classList.remove("printing-law");document.querySelectorAll(".print-this").forEach(function(l){l.classList.remove("print-this")})});
+function route(){var h=location.hash.slice(1),tg=null;if(h.indexOf("law-")===0){tg=document.getElementById(h);h="law"}if(!VIEWS[h])h="home";
 document.body.classList.toggle("is-home",h==="home");
 document.querySelectorAll("[data-view]").forEach(function(e){e.hidden=e.getAttribute("data-view")!==h});
 document.querySelectorAll("#nav a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 nav.classList.remove("open");mBtn.setAttribute("aria-expanded","false");
-document.title=(h==="home"?"":VIEWS[h]+"｜")+"梅蘭聯邦單一入口網";window.scrollTo(0,0)}
+document.title=(h==="home"?"":VIEWS[h]+"｜")+"梅蘭聯邦單一入口網";if(tg){var d=tg.querySelector("details")||(tg.closest&&tg.closest("details"));if(d)d.open=true;tg.classList.add("hl");setTimeout(function(){tg.scrollIntoView();},40);setTimeout(function(){tg.classList.remove("hl")},3000)}else window.scrollTo(0,0)}
 var AUD=new Audio("music.mp3");AUD.loop=true;AUD.preload="none";
 var mb=document.getElementById("mbtn");mb.onclick=function(){if(AUD.paused){AUD.play().then(function(){mb.setAttribute("aria-pressed","true");mb.textContent="♪ 暫停音樂"}).catch(function(){mb.textContent="無法播放音樂"})}else{AUD.pause();mb.setAttribute("aria-pressed","false");mb.textContent="♪ 播放音樂"}};
 window.addEventListener("hashchange",route);route();
