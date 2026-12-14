@@ -1,4 +1,5 @@
 ---
+slug: election
 title: 執政委員選舉法
 subtitle: "2024睦月二八實施"
 ---

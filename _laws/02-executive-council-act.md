@@ -1,4 +1,5 @@
 ---
+slug: council
 title: 執政委員會組織條例
 subtitle: "2024睦月二八通過實施"
 ---

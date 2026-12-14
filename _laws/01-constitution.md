@@ -1,4 +1,5 @@
 ---
+slug: constitution
 title: 梅蘭聯邦憲法
 subtitle: ""
 ---
